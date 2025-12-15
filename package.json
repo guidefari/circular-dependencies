@@ -1,0 +1,16 @@
+{
+  "name": "circular-dependencies-demo",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "bun run main.ts",
+    "demo": "echo '=== BROKEN VERSION (with circular dependency) ===' && bun run main.ts 2>&1 || true && echo -e '\n=== FIXED VERSION (no circular dependency) ===' && cd fixed && bun run main.ts",
+    "deps": "madge --image deps.png main.ts moduleA.ts moduleB.ts",
+    "deps-fixed": "cd fixed && madge --image deps-fixed.png main.ts moduleA.ts moduleB.ts config.ts",
+    "check-circular": "madge --circular main.ts moduleA.ts moduleB.ts",
+    "check-circular-fixed": "cd fixed && madge --circular main.ts moduleA.ts moduleB.ts config.ts"
+  },
+  "devDependencies": {
+    "madge": "^8.0.0"
+  }
+}
